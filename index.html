@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Traffic Light</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:linear-gradient(to bottom,#0f2027,#203a43,#2c5364);
+      overflow:hidden;
+    }
+
+    .container{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+    }
+
+    /* Pole */
+    .pole{
+      width:20px;
+      height:250px;
+      background:#555;
+      border-radius:10px;
+      box-shadow:0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* Base */
+    .base{
+      width:120px;
+      height:25px;
+      background:#333;
+      border-radius:10px;
+      margin-top:-5px;
+      box-shadow:0 0 10px rgba(0,0,0,0.5);
+    }
+
+    /* Traffic Box */
+    .traffic-box{
+      width:160px;
+      background:#111;
+      padding:20px;
+      border-radius:25px;
+      margin-bottom:-5px;
+      box-shadow:
+        0 0 20px rgba(0,0,0,0.7),
+        inset 0 0 10px rgba(255,255,255,0.1);
+      position:relative;
+    }
+
+    .traffic-box::before{
+      content:"TRAFFIC";
+      position:absolute;
+      top:10px;
+      left:50%;
+      transform:translateX(-50%);
+      color:#999;
+      font-size:14px;
+      letter-spacing:2px;
+    }
+
+    .light{
+      width:90px;
+      height:90px;
+      border-radius:50%;
+      margin:25px auto;
+      opacity:0.2;
+      transition:0.5s;
+      box-shadow:inset 0 0 15px rgba(255,255,255,0.2);
+    }
+
+    .red{
+      background:red;
+    }
+
+    .yellow{
+      background:yellow;
+    }
+
+    .green{
+      background:lime;
+    }
+
+    .active.red{
+      opacity:1;
+      box-shadow:
+        0 0 20px red,
+        0 0 40px red,
+        0 0 60px red;
+    }
+
+    .active.yellow{
+      opacity:1;
+      box-shadow:
+        0 0 20px yellow,
+        0 0 40px yellow,
+        0 0 60px yellow;
+    }
+
+    .active.green{
+      opacity:1;
+      box-shadow:
+        0 0 20px lime,
+        0 0 40px lime,
+        0 0 60px lime;
+    }
+
+    /* Timer */
+    .timer{
+      margin-top:20px;
+      color:white;
+      font-size:28px;
+      font-weight:bold;
+      background:rgba(0,0,0,0.4);
+      padding:12px 30px;
+      border-radius:12px;
+      box-shadow:0 0 15px rgba(255,255,255,0.1);
+    }
+
+    /* Road */
+    .road{
+      position:absolute;
+      bottom:0;
+      width:100%;
+      height:140px;
+      background:#2b2b2b;
+    }
+
+    .line{
+      position:absolute;
+      top:50%;
+      width:100%;
+      height:6px;
+      background:repeating-linear-gradient(
+        to right,
+        white 0,
+        white 40px,
+        transparent 40px,
+        transparent 80px
+      );
+    }
+
+    /* Hover Effects */
+    .traffic-box:hover{
+      transform:scale(1.05);
+      transition:0.4s;
+      box-shadow:
+        0 0 30px rgba(255,255,255,0.2),
+        0 0 60px rgba(0,0,0,0.8);
+    }
+
+    .light:hover{
+      cursor:pointer;
+      transform:scale(1.1);
+      transition:0.3s;
+    }
+
+    .timer:hover{
+      transform:scale(1.08);
+      transition:0.3s;
+      background:rgba(255,255,255,0.1);
+    }
+
+    /* Responsive */
+    @media(max-width:500px){
+      .traffic-box{
+        width:130px;
+      }
+
+      .light{
+        width:70px;
+        height:70px;
+      }
+
+      .timer{
+        font-size:22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="road">
+    <div class="line"></div>
+  </div>
+
+  <div class="container">
+
+    <div class="traffic-box">
+      <div class="light red active"></div>
+      <div class="light yellow"></div>
+      <div class="light green"></div>
+    </div>
+
+    <div class="pole"></div>
+    <div class="base"></div>
+
+    <div class="timer">
+      5
+    </div>
+
+  </div>
+
+  <script>
+    const lights = document.querySelectorAll('.light');
+    const timer = document.querySelector('.timer');
+
+    let current = 0;
+    let times = [5, 2, 5];
+    let count = times[current];
+
+    function changeLight(){
+
+      lights.forEach(light => {
+        light.classList.remove('active');
+      });
+
+      lights[current].classList.add('active');
+
+      timer.innerText = count;
+
+      count--;
+
+      if(count < 0){
+        current = (current + 1) % lights.length;
+        count = times[current];
+      }
+    }
+
+    changeLight();
+    setInterval(changeLight,1000);
+  </script>
+
+</body>
+</html>
